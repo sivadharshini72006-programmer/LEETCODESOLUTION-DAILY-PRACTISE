@@ -1,0 +1,41 @@
+class Solution {
+    public String reverseWords(String s) {
+        char[] a =s.toCharArray();
+        int left = 0;
+        int right = 0;
+        
+
+        while(right<a.length){
+            if(a[right]!=' '){
+                right++;
+            }else{
+                 int end = right -1;
+            
+            while(left<end){
+                char temp = a[left];
+                a[left] = a[end];
+                a[end] = temp;
+
+                left++;
+                end--;
+            }
+            left = right +1;
+            right++;
+            
+            }
+            }
+            int end = right - 1;
+             while(left<end){
+                char temp = a[left];
+                a[left] = a[end];
+                a[end] = temp;
+
+                left++;
+                end--;
+            }
+            return new String(a);
+        } 
+
+    }
+
+    
